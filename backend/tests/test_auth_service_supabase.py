@@ -13,7 +13,11 @@ def test_register_uses_supabase_auth_when_enabled(monkeypatch):
     def fake_sign_up(email, password):
         captured["email"] = email
         captured["password"] = password
-        return {"id": "supabase-user-1", "email": email}
+        return {
+            "id": "supabase-user-1",
+            "email": email,
+            "message": "Account created. Check your email and confirm your address before logging in.",
+        }
 
     monkeypatch.setattr(
         auth_service_module,
@@ -26,7 +30,11 @@ def test_register_uses_supabase_auth_when_enabled(monkeypatch):
         "StrongPass123!",
     )
 
-    assert result == {"id": "supabase-user-1", "email": "user@example.com"}
+    assert result == {
+        "id": "supabase-user-1",
+        "email": "user@example.com",
+        "message": "Account created. Check your email and confirm your address before logging in.",
+    }
     assert captured == {"email": "user@example.com", "password": "StrongPass123!"}
 
 

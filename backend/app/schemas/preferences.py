@@ -3,8 +3,8 @@ from pydantic import BaseModel, Field
 
 class PreferencesCreate(BaseModel):
     gender: str | None = None
-    min_age: int | None = Field(default=None, ge=18, le=80)
-    max_age: int | None = Field(default=None, ge=18, le=80)
+    min_age: int | None = Field(default=None, ge=18, le=100)
+    max_age: int | None = Field(default=None, ge=18, le=100)
     city: str | None = Field(default=None, max_length=100)
     distance_km: int | None = Field(default=None, ge=1, le=500)
 
@@ -22,7 +22,7 @@ class PreferencesResponse(BaseModel):
 
 class PreferencesUpdate(BaseModel):
     gender: str | None = None
-    min_age: int | None = Field(default=None, ge=18, le=80)
-    max_age: int | None = Field(default=None, ge=18, le=80)
+    min_age: int | None = Field(default=None, ge=18, le=100)
+    max_age: int | None = Field(default=None, ge=18, le=100)
     city: str | None = Field(default=None, max_length=100)
     distance_km: int | None = Field(default=None, ge=1, le=500)

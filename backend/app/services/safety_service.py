@@ -7,6 +7,9 @@ class SafetyService:
         if blocker_id == blocked_id:
             raise ValueError("You cannot block yourself")
 
+        if hasattr(repository, "create_block"):
+            return repository.create_block(blocker_id, blocked_id)
+
         record = {
             "id": __import__("uuid").uuid4().__str__(),
             "blocker_id": blocker_id,
@@ -21,6 +24,12 @@ class SafetyService:
         if not reason or not reason.strip():
             raise ValueError("Reason is required")
 
+        if reporter_id == reported_id:
+            raise ValueError("You cannot report yourself")
+
+        if hasattr(repository, "create_report"):
+            return repository.create_report(reporter_id, reported_id, reason.strip())
+
         record = {
             "id": __import__("uuid").uuid4().__str__(),
             "reporter_id": reporter_id,
@@ -33,6 +42,9 @@ class SafetyService:
 
     def unmatch_users(self, user1_id: str, user2_id: str):
         repository = get_repository()
+        if hasattr(repository, "unmatch_users"):
+            return repository.unmatch_users(user1_id, user2_id)
+
         matches = repository._read("matches.csv")
         filtered = [
             match for match in matches

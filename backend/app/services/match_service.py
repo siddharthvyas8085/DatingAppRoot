@@ -7,6 +7,8 @@ class MatchService:
 
         if liker_id == liked_id:
             raise ValueError("You cannot like yourself")
+        if repository.are_users_blocked(liker_id, liked_id):
+            raise ValueError("You cannot interact with a blocked user")
 
         existing_like = repository.has_like(liker_id, liked_id)
         if existing_like:
@@ -20,6 +22,12 @@ class MatchService:
             return {"matched": True, "match": match, "message": "It's a match!"}
 
         return {"matched": False, "message": "Like recorded"}
+
+    def pass_profile(self, passer_id: str, passed_id: str):
+        repository = get_repository()
+        if passer_id == passed_id:
+            raise ValueError("You cannot pass yourself")
+        return repository.create_pass(passer_id, passed_id)
 
 
 match_service = MatchService()

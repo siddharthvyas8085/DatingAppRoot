@@ -311,7 +311,12 @@ DatingApp/
 │   ├── package.json
 │   └── tsconfig.json
 │
-└── docs/
+├── README.md
+├── chat-messaging.md
+├── development-admin.md
+├── phase2-regression-report.md
+├── supabase-readiness.md
+└── test-data.md
 ```
 
 Codex must inspect the actual repository before modifying this

@@ -15,9 +15,26 @@ pwd_context = CryptContext(
 )
 
 
-JWT_SECRET_KEY = os.getenv(
-    "JWT_SECRET_KEY",
-    "development-secret-key",
+def get_jwt_secret_key(app_env: str, configured_secret: str | None) -> str:
+    if app_env.strip().lower() in {"prod", "production", "live"}:
+        configured_secret = configured_secret or ""
+        if (
+            len(configured_secret) < 32
+            or configured_secret == "change-this-to-a-random-secret-key"
+            or configured_secret == "development-secret-key"
+        ):
+            raise RuntimeError(
+                "Production requires an explicitly configured JWT_SECRET_KEY "
+                "containing at least 32 characters."
+            )
+        return configured_secret
+
+    return configured_secret or "development-secret-key"
+
+
+JWT_SECRET_KEY = get_jwt_secret_key(
+    os.getenv("APP_ENV", "development"),
+    os.getenv("JWT_SECRET_KEY"),
 )
 
 JWT_ALGORITHM = os.getenv(

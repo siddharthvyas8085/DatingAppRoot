@@ -1,3 +1,19 @@
+Short Summary of steps
+=======================
+backend
+------
+cd C:\Users\SISHAA\Desktop\Azure-DevOps-Learning\DatingApp_Organized
+. .\.venv\Scripts\Activate.ps1
+cd .\DatingAppRoot\backend
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+frontend
+---------
+cd C:\Users\SISHAA\Desktop\Azure-DevOps-Learning\DatingApp_Organized\DatingApp
+npm install
+npx expo start
+
+
 How to Run This Project
 =======================
 
